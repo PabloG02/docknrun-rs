@@ -402,7 +402,7 @@ impl DocknrunApp {
         let selected_idx = initial_tags
             .iter()
             .position(|t| t.as_ref() == initial_tag)
-            .map(|row| IndexPath::new(row));
+            .map(IndexPath::new);
         self.tag_select.update(cx, |s, cx| {
             s.set_items(SearchableVec::new(initial_tags), window, cx);
             s.set_selected_index(selected_idx.or_else(|| Some(IndexPath::default())), window, cx);
