@@ -15,7 +15,5 @@ docknrun-core = { path = "../docknrun-core" }
 gpui-kit.workspace = true
 open.workspace = true
 smol.workspace = true
-tokio.workspace = true
-tracing.workspace = true
 tracing-subscriber.workspace = true
 uuid.workspace = true

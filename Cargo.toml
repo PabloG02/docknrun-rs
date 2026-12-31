@@ -10,10 +10,8 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/PabloG02/docknrun-rs"
-authors = ["PabloG02"]
 
 [workspace.dependencies]
-anyhow = "1"
 bollard = { version = "0.22.0", default-features = false, features = ["pipe", "http"] }
 chrono = { version = "0.4", features = ["serde"] }
 directories = "6.0.0"

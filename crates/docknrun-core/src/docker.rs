@@ -191,7 +191,16 @@ impl DockerClient {
             let info = item?;
             let status = info.status.unwrap_or_default();
             let id = info.id.unwrap_or_default();
-            let progress = info.progress.unwrap_or_default();
+            let progress = info
+                .progress_detail
+                .and_then(|d| match (d.current, d.total) {
+                    (Some(cur), Some(tot)) if tot > 0 => {
+                        let pct = ((cur as f64 / tot as f64) * 100.0).clamp(0.0, 100.0);
+                        Some(format!("{pct:.0}%"))
+                    }
+                    _ => None,
+                })
+                .unwrap_or_default();
             let line = match (id.is_empty(), progress.is_empty()) {
                 (false, false) => format!("{id}: {status} {progress}"),
                 (false, true) => format!("{id}: {status}"),
