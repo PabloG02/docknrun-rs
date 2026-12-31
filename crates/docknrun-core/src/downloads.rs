@@ -90,7 +90,7 @@ pub fn extract_zip_safe(archive_path: &Path, dest_dir: &Path) -> Result<usize> {
 
     for i in 0..archive.len() {
         let mut entry = archive.by_index(i)?;
-        let Some(enclosed) = entry.enclosed_name().map(PathBuf::from) else {
+        let Some(enclosed) = entry.enclosed_name() else {
             continue;
         };
         let out_path = dest_dir.join(enclosed);

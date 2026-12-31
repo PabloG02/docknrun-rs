@@ -173,9 +173,11 @@ mod tests {
         )
         .unwrap();
 
-        let mut settings = AppSettings::default();
-        settings.theme = ThemePreference::Light;
-        settings.metadata_owner = "PabloG02".to_string();
+        let settings = AppSettings {
+            theme: ThemePreference::Light,
+            metadata_owner: "PabloG02".to_string(),
+            ..Default::default()
+        };
         storage.save_settings(&settings).unwrap();
 
         let loaded = storage.load_settings();

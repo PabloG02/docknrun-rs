@@ -31,7 +31,6 @@ jobs:
 
   build-matrix:
     name: Build & Clippy (${{ matrix.label }})
-    needs: core-test
     strategy:
       fail-fast: false
       matrix:
