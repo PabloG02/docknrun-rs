@@ -63,6 +63,24 @@ sudo apt-get install -y \
   libasound2-dev libvulkan1
 ```
 
+## Uninstall / Clean Up
+
+To remove all config, notes, history, cache, and workspace folders created by `docknrun-rs`:
+
+```powershell
+# Windows (PowerShell)
+.\scripts\cleanup.ps1          # interactive confirmation
+.\scripts\cleanup.ps1 -DryRun  # preview only
+.\scripts\cleanup.ps1 -KeepWorkspace
+```
+
+```bash
+# Linux / macOS
+./scripts/cleanup.sh           # interactive confirmation
+./scripts/cleanup.sh --dry-run
+./scripts/cleanup.sh --keep-workspace
+```
+
 ## License
 
 See [LICENSE](LICENSE).
