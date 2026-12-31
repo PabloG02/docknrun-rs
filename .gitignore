@@ -1,8 +1,7 @@
-__pycache__
-*.bak
-Manage_docs
-data
-config
-.idea
-.vscode
-metadata.json
+/target
+**/*.rs.bk
+*.pdb
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

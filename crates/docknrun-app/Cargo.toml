@@ -1,0 +1,21 @@
+[package]
+name = "docknrun-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "docknrun"
+path = "src/main.rs"
+
+[dependencies]
+chrono.workspace = true
+docknrun-core = { path = "../docknrun-core" }
+gpui-kit.workspace = true
+open.workspace = true
+smol.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
