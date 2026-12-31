@@ -98,16 +98,6 @@ impl JobStatus {
     pub fn is_running(&self) -> bool {
         matches!(self, Self::Running)
     }
-
-    pub fn label(&self) -> String {
-        match self {
-            Self::Running => "Running".to_string(),
-            Self::Succeeded(_) => "Completed".to_string(),
-            Self::Failed(code) => format!("Exit {code}"),
-            Self::Cancelled => "Cancelled".to_string(),
-            Self::Error(_) => "Error".to_string(),
-        }
-    }
 }
 
 /// Live or finished container execution tracked in the Multi-Run Job Console.

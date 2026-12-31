@@ -1,5 +1,5 @@
 use std::collections::{HashMap, HashSet};
-use std::path::PathBuf;
+use std::path::Path;
 use std::time::{Duration, Instant};
 
 use chrono::Utc;
@@ -14,7 +14,7 @@ use docknrun_core::models::{
 use docknrun_core::ontology::{CategoryNode, Ontology};
 use docknrun_core::storage::AppStorage;
 use gpui_kit::component::{
-    ActiveTheme as _, Icon, IconName, IndexPath, Selectable as _, Sizable as _, TitleBar,
+    ActiveTheme as _, Icon, IconName, IndexPath, Sizable as _, TitleBar,
     WindowExt as _,
     button::{Button, ButtonVariants as _},
     h_flex,
@@ -695,12 +695,10 @@ impl DocknrunApp {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let start = self.settings.workspace_dir.clone();
         let rx = cx.prompt_for_paths(PathPromptOptions {
             files: true,
             directories: false,
             multiple: false,
-            starting_directory: Some(start),
             prompt: Some(SharedString::from(format!("Select {data_type} file"))),
         });
         cx.spawn_in(window, async move |this, cx| {
@@ -720,12 +718,10 @@ impl DocknrunApp {
     }
 
     pub fn pick_input_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let start = self.settings.workspace_dir.clone();
         let rx = cx.prompt_for_paths(PathPromptOptions {
             files: false,
             directories: true,
             multiple: false,
-            starting_directory: Some(start),
             prompt: Some(SharedString::from("Select input folder")),
         });
         cx.spawn_in(window, async move |this, cx| {
@@ -745,16 +741,10 @@ impl DocknrunApp {
     }
 
     pub fn pick_output_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let start = self
-            .selected_image
-            .as_ref()
-            .map(|s| s.output_dir.clone())
-            .unwrap_or_else(|| self.settings.workspace_dir.clone());
         let rx = cx.prompt_for_paths(PathPromptOptions {
             files: false,
             directories: true,
             multiple: false,
-            starting_directory: Some(start),
             prompt: Some(SharedString::from("Select output directory")),
         });
         cx.spawn_in(window, async move |this, cx| {
@@ -1432,12 +1422,10 @@ impl DocknrunApp {
     }
 
     pub fn pick_workspace_dir(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let start = self.settings.workspace_dir.clone();
         let rx = cx.prompt_for_paths(PathPromptOptions {
             files: false,
             directories: true,
             multiple: false,
-            starting_directory: Some(start),
             prompt: Some(SharedString::from("Select default workspace directory")),
         });
         cx.spawn_in(window, async move |this, cx| {
@@ -1488,7 +1476,7 @@ impl DocknrunApp {
         window.push_notification(Notification::info(format!("Copied {label}")), cx);
     }
 
-    pub fn open_path_in_file_manager(&self, path: &PathBuf) {
+    pub fn open_path_in_file_manager(&self, path: &Path) {
         let _ = std::fs::create_dir_all(path);
         let _ = open::that(path);
     }

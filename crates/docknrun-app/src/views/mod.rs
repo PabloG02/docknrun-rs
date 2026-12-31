@@ -8,7 +8,7 @@ pub mod settings;
 
 use docknrun_core::models::{CompatStatus, ImageStatus};
 use gpui_kit::component::{ActiveTheme as _, Icon, IconName, Sizable as _, h_flex, tag::Tag, v_flex};
-use gpui_kit::{App, Div, IntoElement, ParentElement as _, SharedString, Styled as _, div, px};
+use gpui_kit::{App, Div, ParentElement as _, SharedString, Styled as _, div, px};
 
 /// Renders a crisp status tag for an image (`Usable`, `Not recommended`, `Unusable`).
 pub fn status_tag(status: &ImageStatus) -> Tag {
